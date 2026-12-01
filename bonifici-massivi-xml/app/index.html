@@ -155,7 +155,7 @@
       </div>
       <div>
         <h2 style="font-size:17px;font-weight:700;margin-bottom:4px;">Apri il modello compilato</h2>
-        <p style="font-size:13px;color:var(--muted);">Un file .xlsx · Max 5 MB · Ogni IBAN e ogni importo vengono verificati prima di generare l'XML</p>
+        <p style="font-size:13px;color:var(--muted);">Un file Excel (.xlsx, .xls, .xlsm, .xlsb) o .ods · Max 5 MB · Ogni IBAN e ogni importo vengono verificati prima di generare l'XML</p>
       </div>
     </div>
 
@@ -176,7 +176,7 @@
 
     <p class="frase-privacy" style="font-size:12px;color:rgba(255,255,255,.62);margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;text-align:center;"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><span><strong style="color:white;">Il file è elaborato dal browser e non viene inviato a Datace.</strong></span> <a href="/privacy/" style="color:#F59E0B;text-decoration:underline;">Privacy</a></p>
     <p class="frase-privacy" style="font-size:12px;color:rgba(255,255,255,.62);margin-top:6px;text-align:center;">Browser supportati: Chrome, Edge, Firefox, Brave e Opera.</p>
-    <input id="file-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    <input id="file-input" type="file" accept=".xlsx,.xlsm,.xltx,.xltm,.xlsb,.xls,.ods"
            class="hidden" onchange="handleFileSelect(this.files)" />
 
     <!-- File scelto -->
@@ -605,7 +605,8 @@ function handleDragLeave(e) {
   document.getElementById('drop-zone').classList.remove('drag-over');
 }
 
-function isXlsx(f) { return f.name.toLowerCase().endsWith('.xlsx'); }
+// L'estensione fra i formati letti (gli stessi di bonifici.js), o undefined: a Umami va solo questa.
+function formato(f) { return /\.(xlsx|xlsm|xltx|xltm|xlsb|xls|ods)$/i.exec(f.name)?.[1].toLowerCase(); }
 
 /* Il motore gira nel browser (motore.js + Web Worker): stesse risposte delle vecchie
    rotte /anteprima e /genera, così il resto della pagina non cambia. */
@@ -618,7 +619,9 @@ const MSG_PIU_DI_10000 = 'Il foglio Beneficiari contiene più di 10.000 bonifici
 const MSG_TROPPE_RIGHE = 'Il foglio Beneficiari contiene troppe righe, anche vuote o formattate. Se i bonifici sono meno di 10.000, scarica di nuovo il modello e incolla solo i valori.';
 const MSG_OLTRE_5MB = 'Il file supera i 5 MB. Scarica di nuovo il modello e incolla solo i valori: una distinta occupa pochi KB.';
 const MSG_PESANTE = 'Il file è troppo pesante per essere letto. Di solito dipende da immagini, da più fogli o da formattazioni estese fino in fondo al foglio. Scarica di nuovo il modello e incolla solo i valori.';
+const MSG_ILLEGGIBILE = 'Il file non si può leggere. Se è protetto da password, toglila, salva il file e selezionalo di nuovo.';
 function testoErrore(e) {
+  if (e === 'Il file non è un Excel valido (.xlsx).') return MSG_ILLEGGIBILE;
   if (e === 'Beneficiari: al massimo 10000 bonifici per file.') return MSG_PIU_DI_10000;
   if (e === 'Beneficiari: il foglio ha troppe righe (al massimo 10000 bonifici).') return MSG_TROPPE_RIGHE;
   return e;
@@ -627,19 +630,19 @@ function testoErrore(e) {
 function handleDrop(e) {
   e.preventDefault();
   document.getElementById('drop-zone').classList.remove('drag-over');
-  const f = Array.from(e.dataTransfer.files).find(isXlsx);
-  if (!f) { safeTrack("processing_error", { tool: TOOL, stage: "upload_validation", error_code: "not_xlsx" }); showError('Nessun file Excel trovato. Trascina qui il modello compilato (.xlsx).', [], 'File non valido'); return; }
+  const f = Array.from(e.dataTransfer.files).find(formato);
+  if (!f) { safeTrack("processing_error", { tool: TOOL, stage: "upload_validation", error_code: "not_xlsx" }); showError('Nessun file Excel trovato. Trascina qui il modello compilato.', [], 'File non valido'); return; }
   setFile(f);
 }
 
 function setFile(f) {
   stopProgress(); clearStatus();
   document.getElementById('file-input').value = '';   // riscegliere lo stesso file deve funzionare
-  if (!isXlsx(f)) { safeTrack("processing_error", { tool: TOOL, stage: "upload_validation", error_code: "not_xlsx" }); showError('Il file deve essere in formato Excel (.xlsx). Usa il modello scaricato da questa pagina.', [], 'File non valido'); return; }
+  if (!formato(f)) { safeTrack("processing_error", { tool: TOOL, stage: "upload_validation", error_code: "not_xlsx" }); showError('Questo formato non si può leggere. Apri il modello, scegli Salva con nome e salvalo come Cartella di lavoro di Excel (.xlsx).', [], 'File non valido'); return; }
   if (f.size > MAX_FILE_BYTES) { safeTrack("processing_error", { tool: TOOL, stage: "upload_validation", error_code: "file_too_large" }); mostraInfo('File troppo grande', MSG_OLTRE_5MB); return; }
   selectedFile = f; fileValido = false; xmlPronto = null; esito = esitoVuoto();
   renderFile(); updateButton();
-  safeTrack("file_selected", { tool: TOOL, file_type: "xlsx", file_count: [f].length, file_size_bucket: sizeBucket([f].reduce((s, f) => s + (f.size || 0), 0)) });
+  safeTrack("file_selected", { tool: TOOL, file_type: formato(f), file_count: [f].length, file_size_bucket: sizeBucket([f].reduce((s, f) => s + (f.size || 0), 0)) });
   loadPreview();
 }
 
