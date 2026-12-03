@@ -17,9 +17,9 @@ Le parti (brief 075 per le intestazioni):
 - header-sito-en.html, footer-en.html  fra <!-- DATACE HEADER EN START --> ... e <!-- DATACE FOOTER EN START --> ...:
                    solo la pagina inglese dei convertitori (en/excel-converters/), stessa struttura con le voci tradotte
 - header-app.html  fra <!-- DATACE HEADER APP START --> e <!-- DATACE HEADER APP END -->
-                   (F24, Fattura, Bonifici); nome e sottotitolo dello strumento
-                   stanno in APP qui sotto. Fatture XML in bonifici ha la sua
-                   intestazione fissa e piena (brief 061): non ha i marcatori.
+                   (le app elencate in APP qui sotto, con nome e sottotitolo).
+                   Fattura PDF e Fatture XML in bonifici (brief 061) hanno la
+                   loro intestazione: non hanno i marcatori.
 
 Lo script sostituisce solo ciò che sta fra i marcatori: il resto della pagina
 non lo tocca, e rispetta gli a-capo di ogni blocco. Le pagine senza marcatori

@@ -1,4 +1,4 @@
-// Il pop-up degli avvisi, UNO per tutte le app (F24, Fattura, Bonifici): stesso codice,
+// Il pop-up degli avvisi, UNO per tutte le app: stesso codice,
 // stesso aspetto (regola di Davide, 3/11/2026). Modello: il pop-up «Ho capito» di Bonifici.
 // Stili scritti qui, non presi dal CSS della pagina: così non cambiano da un'app all'altra.
 // Uso: avviso(titolo, testo). Se il pop-up è già aperto, il nuovo avviso va sotto agli altri

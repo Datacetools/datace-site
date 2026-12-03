@@ -1,5 +1,5 @@
-/* SORGENTE del CSS condiviso dalle pagine del sito (/tailwind.css): home, vetrine di F24 e
-   Fattura, guide, pagine informative. Non le app, che hanno il loro.
+/* SORGENTE del CSS condiviso dalle pagine del sito (/tailwind.css): home, vetrine,
+   guide, pagine informative. Non le app, che hanno il loro.
    Si ricompila dalla radice del sito, con Tailwind v4.3.3, ogni volta che in una di queste
    pagine si aggiunge o si toglie una classe (la CLI è in f24-splitter-web/browser):
 

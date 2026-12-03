@@ -1,9 +1,9 @@
-/* Scene animate dell'hero: home e le 4 vetrine (brief 078-080). Un solo file, servito dal sito.
+/* Scene animate dell'hero: home, vetrine e Convertitori (brief 078-080). Un solo file, servito dal sito.
    Tutte le scene: ciclo di 10 s, stessa curva, si animano solo transform e opacity (niente filtri,
    per i PC d'ufficio). Senza animazione (movimento ridotto) resta un fotogramma finale leggibile.
    Le pagine tengono solo il loro disegno (SVG): per cambiare il ritmo si tocca solo questo file. */
 
-/* ── Il logo Datace, sopra la finestra del browser in tutte e 5 le scene: è lui che prende il file
+/* ── Il logo Datace, sopra la finestra del browser in tutte le scene: è lui che prende il file
    (che vola dentro il logo), lo trasforma (le barre si muovono e la tabella esce da sotto il logo)
    e lo esporta (il file finale parte dal logo). Stessa misura e posizione ovunque; il logo
    dell'intestazione (.logo-bar) è un'altra cosa e non si tocca da qui. ── */
@@ -76,13 +76,6 @@
   .doc-i, .doc-o, .doc-scan, .doc-row, .doc-ok2, .doc-anim .ace-b, .home-anim .ace-b { animation:none; }
   .doc-o.t1 { opacity:1; }
 }
-
-/* ── Fascia dei numeri delle vetrine F24, Fattura e Bonifici (brief 086): stesso stile per ogni blocco.
-   La home ha la sua fascia (.kpi-block) e non usa .fascia. ── */
-.fascia > div { display:flex; flex-direction:column; justify-content:flex-start; align-items:center; min-height:96px; }
-.fascia > div + div { border-left:1px solid rgba(255,255,255,.07); }
-.fascia .stat-num { font-size:1.75rem; font-weight:800; line-height:1.1; background:linear-gradient(135deg,#fff,#93c5fd); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-.fascia .stat-sub { font-size:13px; color:var(--muted); margin-top:6px; }
 
 /* ── Armonia (brief 150): un solo titolo di sezione in home, vetrine e Convertitori, e i testi
    stretti allineati a sinistra con il resto. La pagina inglese (lang=en) non li prende. ── */
