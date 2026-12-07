@@ -1,0 +1,6 @@
+/* SORGENTE del CSS di /modifica-f24/app/: lo scrive e lo compila f24-modifica-web/costruisci.mjs. */
+@import "tailwindcss" source(none);
+@source "../modifica-f24/app/index.html";
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/inter-latin.woff2") format("woff2"); }
+@theme { --font-sans: Inter, system-ui, sans-serif; }
+@layer base { button:not(:disabled) { cursor: pointer; } }

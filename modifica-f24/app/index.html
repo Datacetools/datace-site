@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gateway.umami.is; worker-src 'self'; base-uri 'self'; form-action 'none'" />
+  <title>Modifica F24 | Datace</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231c3461'/%3E%3Crect x='10' y='11' width='28' height='6' rx='3' fill='%23F59E0B'/%3E%3Crect x='10' y='21' width='20' height='6' rx='3' fill='white'/%3E%3Crect x='10' y='31' width='12' height='6' rx='3' fill='white' fill-opacity='0.35'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="tailwind.css" />
+  <link rel="stylesheet" href="../../comune/app.css" />
+
+  <style>
+    @font-face { font-family: Inter; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../../fonts/inter-latin.woff2) format("woff2"); }
+    :root { --nav: 300px; --testa: 61px; }
+    .testa-app { position: fixed; top: 0; left: 0; right: 0; height: var(--testa); z-index: 60; background: var(--navy); border-bottom: 1px solid rgba(255,255,255,.07); }
+    .barra-nav { position: fixed; top: var(--testa); left: 0; bottom: 0; width: var(--nav); z-index: 50; display: flex; flex-direction: column; gap: 20px;
+      padding: 20px 16px; background: var(--navy2); border-right: 1px solid rgba(255,255,255,.07); overflow-y: auto; }
+    .barra-nav { overflow: hidden; }
+    .barra-nav > * { flex-shrink: 0; }
+    .barra-nav > .zona-check { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin-right: -8px; padding-right: 8px;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.12) rgba(255,255,255,.03); }
+    .zona-check .titolo-barra { position: sticky; top: 0; z-index: 1; background: var(--navy2); padding-bottom: 10px; margin-bottom: 0; }
+    .nav-piede { margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .nav-piede a { color: rgba(255,255,255,.62); text-decoration: none; }
+    .nav-piede a:hover { color: white; }
+    .lavoro { margin-left: var(--nav); min-height: 100vh; padding: calc(var(--testa) + 16px) 20px 24px; }
+
+    .titolo-barra { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.62); margin-bottom: 10px; }
+    #check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .voce { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.03); }
+    .voce b { display: block; font-size: 13px; font-weight: 600; color: white; }
+    .voce ul { list-style: none; margin: 2px 0 0; padding: 0; font-size: 12px; color: rgba(255,255,255,.62); }
+    .segno { flex-shrink: 0; width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; margin-top: 1px; border: 1px solid; }
+    .voce.ok .segno { color: var(--teal); border-color: rgba(42,157,181,.5); background: rgba(42,157,181,.12); }
+    .voce.errore { border-color: rgba(245,158,11,.4); background: rgba(245,158,11,.08); }
+    .voce.errore .segno { color: var(--gold2); border-color: rgba(251,191,36,.5); background: rgba(245,158,11,.15); }
+    .voce.errore ul { color: rgba(255,255,255,.75); }
+    .voce.vuota .segno { color: rgba(255,255,255,.62); border-color: rgba(255,255,255,.2); }
+    .vai { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer;
+      text-decoration: underline dotted rgba(255,255,255,.45); text-underline-offset: 3px; }
+    .vai:hover { color: white; text-decoration-color: var(--gold2); }
+    .vai:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+    .saldo-barra { padding: 14px; border-radius: 14px; background: linear-gradient(90deg, #0F2040, #0A1628); border: 1px solid rgba(255,255,255,.07); }
+    .saldo-barra .t { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+    #saldo { font-size: 22px; font-weight: 800; color: var(--gold2); font-variant-numeric: tabular-nums; }
+    .azioni { display: flex; gap: 8px; }
+    .azioni .scelta { flex: 1; }
+
+    .scheda-foglio { max-width: 1100px; margin: 0 auto; padding: 12px; }
+    #foglio { position: relative; container-type: inline-size; aspect-ratio: 595.276 / 841.89; background: white url(modello.png) center / 100% 100% no-repeat; }
+    .campo { --u: calc(100cqw / 595.276); position: absolute; border: 0; padding: 0 calc(var(--u) * 2); margin: 0; background: transparent; color: #0f2040;
+      font: 600 calc(var(--u) * 8) Inter, system-ui, sans-serif; text-transform: uppercase; border-radius: 2px; }
+    .campo:hover { background: rgba(245,158,11,.10); }
+    .campo:focus { outline: 2px solid var(--gold); outline-offset: 0; background: rgba(255,255,255,.85); }
+    @font-face { font-family: "Dati F24"; font-weight: 700; src: url(lib/LiberationMono-Bold.ttf) format("truetype"); }
+    .t-c, .t-i, .t-r { font-family: "Dati F24", "Courier New", Courier, monospace; font-weight: 700; }
+    .t-i, .t-r { font-size: calc(var(--u) * 8); letter-spacing: calc(var(--u) * 2.4); padding-left: calc(var(--u) * 1.2); padding-right: 0; white-space: pre; }
+    .t-x { text-align: center; font-weight: 800; padding: 0; }
+    .t-r { color: #1d7a94; cursor: default; }
+    .t-r:hover { background: transparent; }
+    .campo.letto { background: rgba(42,157,181,.16); }
+    .campo.letto:focus { background: rgba(255,255,255,.85); }
+    .legenda { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,.62); }
+    .legenda i { width: 22px; height: 12px; border-radius: 3px; background: rgba(42,157,181,.45); }
+    .striscia { max-width: 1100px; margin: 0 auto 12px; padding: 10px 12px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    #zona { padding: 8px 16px; border-width: 1px; font-size: 13px; font-weight: 600; color: var(--teal); background: white; border-color: #5b6b88; }
+    #esito { flex: 1; min-width: 260px; margin: 0; font-size: 13px; color: #475569; }
+    #scegli { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border2); background: white; color: #0f2040; }
+    #scegli[hidden] { display: none; }
+    #scarica { margin-left: auto; font: inherit; font-size: 13px; font-weight: 700; padding: 8px 18px; border-radius: 12px; border: 0; background: var(--gold); color: var(--navy); cursor: pointer; }
+    #scarica:disabled { opacity: .6; cursor: wait; }
+    .campo.bad { background: rgba(254,226,226,.9); outline: 1px solid #f87171; color: #b91c1c; }
+    .punto { --u: calc(100cqw / 595.276); position: absolute; pointer-events: none; border-radius: 3px; }
+    .campo.illumina, .punto.illumina { outline: 3px solid var(--gold); outline-offset: 1px; background: rgba(245,158,11,.25); animation: lampo 0.6s ease-in-out 4 alternate; }
+    .campo.illumina:focus { background: rgba(255,255,255,.9); }
+    @keyframes lampo { from { box-shadow: 0 0 0 0 rgba(245,158,11,.0); } to { box-shadow: 0 0 0 6px rgba(245,158,11,.45); } }
+    @media (prefers-reduced-motion: reduce) { .campo.illumina, .punto.illumina { animation: none; } }
+    .avviso-browser { max-width: 760px; margin: calc(var(--testa) + 24px) auto 0; font-size: 15px; color: #92400e; }
+    #strumento[hidden] { display: none; }
+    @media (max-width: 900px) {
+      .barra-nav { position: static; width: auto; margin-top: var(--testa); }
+      .lavoro { margin-left: 0; padding-top: 16px; }
+    }
+  </style>
+</head>
+<body class="font-sans" style="background:#f1f5f9;color:#0f2040;">
+
+<header class="testa-app">
+  <div class="px-6 h-full flex items-center gap-3">
+    <a href="/" class="flex items-center gap-3 shrink-0">
+      <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+        <defs>
+          <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#FBBF24"/></linearGradient>
+          <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f2040"/><stop offset="100%" stop-color="#1c3461"/></linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="12" fill="url(#iconBg)"/>
+        <rect class="logo-bar logo-bar-1" x="10" y="11" width="28" height="6" rx="3" fill="url(#sg)"/>
+        <rect class="logo-bar logo-bar-2" x="10" y="21" width="20" height="6" rx="3" fill="white"/>
+        <rect class="logo-bar logo-bar-3" x="10" y="31" width="12" height="6" rx="3" fill="white" fill-opacity="0.35"/>
+      </svg>
+      <div class="flex flex-col leading-tight">
+        <span style="color:white;" class="text-lg font-bold tracking-widest uppercase">Datace</span>
+        <span style="color:rgba(255,255,255,.62);" class="text-[9px] font-medium tracking-[0.2em] uppercase">Documenti in dati strutturati</span>
+      </div>
+    </a>
+    <div style="width:1px;height:32px;background:rgba(255,255,255,.1);" class="mx-2 hidden sm:block"></div>
+    <div class="hidden sm:flex flex-col leading-tight">
+      <span style="color:white;font-weight:700;font-size:15px;">Modifica F24</span>
+      <span style="color:rgba(255,255,255,.62);font-size:11px;">Modello Ordinario</span>
+    </div>
+    <div class="ml-auto flex items-center gap-3">
+      <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full" style="background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);">
+        <svg class="w-3 h-3" style="color:#86efac;" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+        </svg>
+        <span style="color:#86efac;font-size:11px;font-weight:600;">Resta sul tuo computer</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="chiaro">
+<p id="safari" role="alert" hidden class="scheda p-6 avviso-browser">Safari e i browser di iPhone e iPad non sono ancora supportati. Apri la pagina da un computer con Chrome, Edge, Firefox, Brave o Opera.</p>
+<p id="non-supportato" role="alert" hidden class="scheda p-6 avviso-browser">Questo browser non è supportato. Apri la pagina con Chrome, Edge, Firefox, Brave o Opera.</p>
+</div>
+
+<div id="strumento">
+<aside class="barra-nav" aria-label="Controlli">
+  <div class="saldo-barra">
+    <div class="t">Saldo finale</div>
+    <div id="saldo" aria-live="polite">—</div>
+  </div>
+  <div class="zona-check">
+    <div class="titolo-barra">Check list</div>
+    <ul id="check" aria-live="polite"></ul>
+  </div>
+  <div class="legenda"><i></i>Letto dal PDF caricato</div>
+  <div class="azioni">
+    <button type="button" id="esempio" class="scelta">Esempio</button>
+    <button type="button" id="svuota" class="scelta">Svuota</button>
+  </div>
+  <div class="nav-piede">
+    <a href="/privacy/">Privacy</a>
+    <a href="/condizioni/">Condizioni d'uso</a>
+    <a href="/#contatti">Contatti</a>
+    <a href="/">Torna al sito</a>
+  </div>
+</aside>
+
+<main class="lavoro chiaro">
+  <div class="scheda striscia">
+    <label id="zona" class="drop-zone">
+      <input type="file" id="file" accept=".pdf,application/pdf" hidden />
+      Carica un F24 in PDF <span style="font-weight:400;color:#475569;">o trascinalo qui</span>
+    </label>
+    <p id="esito" role="status" aria-live="polite">Carica un F24 o scrivi sul modello. Il file resta sul tuo computer.</p>
+    <select id="scegli" hidden aria-label="Quale F24 vedere"></select>
+    <button type="button" id="scarica">Scarica il PDF</button>
+  </div>
+  <div class="scheda scheda-foglio">
+    <div id="foglio" role="group" aria-label="Modello F24 Ordinario"></div>
+  </div>
+</main>
+</div>
+
+<script src="../../f24-to-excel/app/controllo.js"></script>
+<script src="../../comune/avviso.js"></script>
+<script type="module" src="app.min.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="26d9f814-f30d-47a4-ad79-f339262e3fa7" data-domains="datacetools.com"></script>
+</body>
+</html>

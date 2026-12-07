@@ -54,6 +54,13 @@
       },
       {
         "@type": "Offer",
+        "name": "Datace: Modifica F24",
+        "url": "https://datacetools.com/modifica-f24/",
+        "description": "Carica un F24 Ordinario in PDF, correggi i campi e scarica il nuovo PDF con i totali ricalcolati. Gratis, il file resta sul tuo computer.",
+        "priceCurrency": "EUR"
+      },
+      {
+        "@type": "Offer",
         "name": "Datace: Fattura Elettronica in Excel",
         "url": "https://datacetools.com/fattura-elettronica-excel/",
         "description": "Converti Fatture Elettroniche XML (FatturaPA) e .p7m in file Excel strutturati.",
@@ -313,10 +320,10 @@
     }
 
 
-    /* Cinque strumenti senza buchi: tre sopra e due più larghi sotto (brief 150) */
+    /* Sei strumenti senza buchi: tre per riga, due sul tablet (brief 150, 168) */
     .strumenti-griglia { display:grid; gap:16px; grid-template-columns:1fr; }
-    @media (min-width:640px) { .strumenti-griglia { grid-template-columns:repeat(2,1fr); } .strumenti-griglia > :last-child { grid-column:1 / -1; } }
-    @media (min-width:1024px) { .strumenti-griglia { grid-template-columns:repeat(6,1fr); } .strumenti-griglia > * { grid-column:span 2; } .strumenti-griglia > :nth-child(n+4) { grid-column:span 3; } }
+    @media (min-width:640px) { .strumenti-griglia { grid-template-columns:repeat(2,1fr); } }
+    @media (min-width:1024px) { .strumenti-griglia { grid-template-columns:repeat(3,1fr); } }
     /* ── Divider ── */
     .divider { border:none; border-top:1px solid var(--border); margin:0; }
 
@@ -393,7 +400,7 @@
     <div class="grid lg:grid-cols-2 gap-16 items-center">
       <div>
         <!-- Pill -->
-        <div class="mb-7"><span class="pill"><span class="pill-dot"></span> 5 strumenti · Made in Italy</span></div>
+        <div class="mb-7"><span class="pill"><span class="pill-dot"></span> 6 strumenti · Made in Italy</span></div>
 
         <h1 style="font-size:clamp(2.2rem,4vw,3.25rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;" class="mb-6">Documenti complessi,<br><span class="grad-text">trasformati in&nbsp;dati.</span></h1>
 
@@ -465,6 +472,11 @@
         <div><p class="t-name">F24 PDF in Excel</p><p class="t-desc">Da PDF F24 a Excel su 3 fogli. Più F24 in un solo file, meno lavoro manuale.</p></div>
         <div class="t-cta">Apri strumento <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div>
       </a>
+      <a href="/modifica-f24/" class="tool-card fade-up d2">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;"><div class="t-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h5" fill="none"/><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h5M20 8l-6-6v6h6v3" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13h5M8 17h2" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/><path d="M19.2 13.8l1.5 1.5a1 1 0 010 1.4L15.5 22H13v-2.5l5.2-5.2a1 1 0 011.4 0z" fill="rgba(29,122,148,.2)" stroke="#2a9db5" stroke-width="1.8" stroke-linejoin="round"/></svg></div><span class="t-badge badge-blue">Nuovo</span></div>
+        <div><p class="t-name">Modifica F24</p><p class="t-desc">Correggi un F24 in PDF e scarica il modello aggiornato.</p></div>
+        <div class="t-cta">Apri strumento <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div>
+      </a>
       <a href="/fattura-elettronica-excel/" class="tool-card fade-up d2">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;"><div class="t-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" fill="rgba(29,122,148,.2)"/><path d="M14 2v6h6" stroke="#1d7a94" stroke-width="1.8" stroke-linecap="round"/><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="#1d7a94" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12l2.5 2.5L8 17M12.5 17H16" stroke="#2a9db5" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
         <div><p class="t-name">Fattura elettronica in Excel</p><p class="t-desc">Fatture XML e .p7m &rarr; Excel su 5 fogli: Riepilogo, Righe, IVA, SdI, Allegati.</p></div>
@@ -516,7 +528,7 @@
     <h2>Cos'&egrave; Datace</h2>
     <div style="font-size:14px;line-height:1.8;color:var(--muted);">
       <p style="margin-bottom:16px;">Datace &egrave; un insieme di strumenti online gratuiti che trasformano documenti fiscali e amministrativi italiani, come PDF e XML, in Excel e dati strutturati. Si usano online, senza installare nulla e senza registrazione.</p>
-      <p style="margin-bottom:16px;">Oggi sono disponibili la conversione di F24 PDF in Excel, l'estrazione dei dati dalle fatture elettroniche XML e .p7m, la creazione dei file XML per i bonifici massivi, la fattura elettronica XML in PDF leggibile e, in beta, lo scadenzario fornitori con il file dei bonifici a partire dalle fatture XML. Ci sono anche i convertitori da CSV e JSON in Excel e Pulisci prima dell'IA, che toglie i caratteri invisibili e copre alcuni dati personali in un testo.</p>
+      <p style="margin-bottom:16px;">Oggi sono disponibili la conversione di F24 PDF in Excel, la modifica di un F24 già compilato in PDF, l'estrazione dei dati dalle fatture elettroniche XML e .p7m, la creazione dei file XML per i bonifici massivi, la fattura elettronica XML in PDF leggibile e, in beta, lo scadenzario fornitori con il file dei bonifici a partire dalle fatture XML. Ci sono anche i convertitori da CSV e JSON in Excel e Pulisci prima dell'IA, che toglie i caratteri invisibili e copre alcuni dati personali in un testo.</p>
       <p>Ideato e sviluppato da Davide S., Business Analyst. <a href="/chi-siamo/" style="color:#F59E0B;text-decoration:underline;">Chi sono</a></p>
     </div>
   </div>
@@ -570,6 +582,7 @@
       <div>
         <div class="footer-col-title">Strumenti</div>
         <a href="/f24-to-excel/" class="footer-link">F24 PDF in Excel</a>
+        <a href="/modifica-f24/" class="footer-link">Modifica F24</a>
         <a href="/fattura-elettronica-excel/" class="footer-link">Fattura elettronica in Excel</a>
         <a href="/fattura-elettronica-pdf/" class="footer-link">Fattura elettronica in PDF</a>
         <a href="/bonifici-massivi-xml/" class="footer-link">Bonifici massivi XML</a>
