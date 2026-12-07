@@ -2,6 +2,7 @@
    Si ricompila dalla radice del sito, con Tailwind v4.3.3, ogni volta che nella pagina si
    aggiunge o si toglie una classe (la CLI è in fatturaxls-web/browser, versione bloccata):
 
+     $env:NODE_PATH = (Resolve-Path ..\fatturaxls-web\browser\node_modules).Path
      ..\fatturaxls-web\browser\node_modules\.bin\tailwindcss -i _tailwind/fattura-app.css -o fattura-elettronica-excel/app/tailwind.css --minify
 
    Il prodotto si committa: su GitHub Pages non c'è nessun passo di build.
